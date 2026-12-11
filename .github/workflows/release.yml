@@ -90,14 +90,13 @@ jobs:
             fi
           fi
           printf 'commit=%s\n' "$commit" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.x"
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          # renovate: datasource=github-release-attachments depName=astral-sh/uv
-          version: "0.13.8"
-          checksum: "5acfd9177cfecf0bf87578f059728215ccc884388988f55f7a65041b57387d91"
+          version: latest-known
+          require-checksums: true
       - name: Validate release metadata
         id: metadata
         run: |
@@ -179,7 +178,7 @@ jobs:
           persist-credentials: false
 
       # Install Python dependencies (including Ruff's native binary).
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.x"
 
@@ -227,7 +226,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "26.12.1"
+          node-version: "26.13.0"
           package-manager-cache: false
 
       # Install Node dependencies.
@@ -288,7 +287,7 @@ jobs:
       - name: Install Nodejs
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "26.12.1"
+          node-version: "26.13.0"
           package-manager-cache: false
 
       - name: Checkout repository
@@ -362,7 +361,7 @@ jobs:
       - name: Install Nodejs
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "26.12.1"
+          node-version: "26.13.0"
           package-manager-cache: false
 
       - name: Checkout repository
